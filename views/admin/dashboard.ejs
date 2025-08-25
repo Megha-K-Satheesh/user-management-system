@@ -1,0 +1,56 @@
+<% include('../layers/header') %>
+
+<h1>Dashboard</h1>
+
+<a href="/admin/new-user">Add New User</a>
+<table width="80%" border="1" cellpadding="9">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Mobile</th>
+        <th>Image</th>
+        <th>Verified</th>
+        <th>Actions</th>
+    </tr>
+    
+         <% if(users.length>0){ %>
+              <% for(i=0;i<users.length;i++){ %>   
+                        <tr>
+                            <td><%= users[i].name %></td>
+                            <td><%= users[i].email  %></td>
+                            <td><%= users[i].mobile  %></td>
+                            <td>
+                                <img src="/userImages/<%=users[i].image  %>" height="100px" width="100px" alt="">
+                            </td>
+
+                            <td>
+                                <% if(users[i].is_verified===1){ %>
+                                      verified
+                                    <% }else{ %>
+                                        not verified
+                                        <% } %>
+                            </td>
+
+
+                            
+                            
+                            
+                <td>
+               <a href="/admin/edit-user?id=<%=users[i]._id  %>">
+                   Edit</a>
+               <a href="/admin/delete-user?id=<%=users[i]._id  %>">
+                 delete</a>
+                            </td>
+                        </tr>  
+
+
+               <% } %>
+
+            <% }else{ %>
+                <tr>
+                    <td>User Not Found</td>
+                </tr>
+                <% } %>
+    
+</table>
+<% include('../layers/footer') %>

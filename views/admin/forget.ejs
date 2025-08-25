@@ -1,0 +1,13 @@
+<% include('../layers/header')  %>
+<h1>Forget </h1>
+<% if(typeof message !=='undefined'){ %>
+    <%= message  %>
+    <% } %>
+
+<form action="" method="post">
+    <input type="email" name="email" placeholder="Enter Email" required>
+    <br><br>
+    <input type="submit" value="Submit">
+</form>
+
+<% include('../layers/footer') %>

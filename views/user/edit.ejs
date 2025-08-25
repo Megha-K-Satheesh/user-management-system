@@ -1,0 +1,24 @@
+<% include ('../layers/header.ejs') %>
+
+<h1>User edit </h1>
+
+<form action="" method="post" enctype="multipart/form-data">
+    <br><br>
+    <input type="file" name="image" > 
+<br><br>
+    <input type="text" name="name" value="<%=user.name  %>" placeholder="Enter name" >
+    <br><br>
+    <input type="text" name="email" value="<%=user.email %>" placeholder="Enter email" >
+    <br><br>
+    <input type="number" name="mobile" value="<%= user.mobile  %>" placeholder="Enter mobile number" >
+    <br><br>
+    <input type="hidden" name="user_id" value="<%=user._id%>">
+    
+    <input type="submit" value="UpadateProfile">
+  
+</form>
+ 
+  
+
+
+<% include ('../layers/footer.ejs') %></br>

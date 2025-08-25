@@ -1,0 +1,14 @@
+<% include('../layers/header.ejs') %>
+
+<h1>Forget </h1>
+
+<form action="/forget" method="post">
+    <input type="email" name="email" placeholder="Enter email" required>
+    <input type="submit" value="Sent Reset Link">
+</form>
+
+<% if(typeof message !=='undefined') {%>
+     <%= message  %>
+     <% } %>
+
+<% include('../layers/footer.ejs') %>
